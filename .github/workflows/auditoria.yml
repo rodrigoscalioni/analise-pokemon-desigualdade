@@ -1,0 +1,34 @@
+name: Auditoria das fontes
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'config/**'
+      - '.github/workflows/auditoria.yml'
+permissions:
+  contents: read
+jobs:
+  auditar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Testes unitários
+        run: python -m unittest discover -s tests -v
+      - name: Extração e auditoria
+        run: python -m src.auditoria
+      - name: Publicar relatório como artefato
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: auditoria-fontes
+          path: |
+            outputs/quality_report.json
+            outputs/manifesto.json
+          if-no-files-found: warn
+          retention-days: 14
