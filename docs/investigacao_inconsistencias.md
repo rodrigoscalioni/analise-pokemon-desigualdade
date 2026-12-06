@@ -22,3 +22,6 @@ miscp-001 é Ancient Mew (dexId 151); coleção miscp declara 1996-01-01. Refer�
 
 ## Status
 Auditoria estrutural executada; correções semânticas ainda pendentes. Relatório de candidatos automatizado não representa mapeamentos aprovados. Datas de elegibilidade, classificação de raridades e completude continuam pendentes.
+
+## Revisão de associações — execução 47707463888
+Execução concluída com sucesso. 92 correspondências exatas, 20 com modificadores e 2 revisões de Heat Rotom ex (me06-023 e me06-119), espécie 479 confirmada pelo registro rotom-heat no pokemon.csv da PokéAPI. Todas as 114 associações foram revisadas pela lista de nomes e registradas em config/correcoes.json, vinculada aos commits das fontes. A aplicação em cópia valida nome, ausência original e IDs. A data de Ancient Mew é corrigida somente no nível de ano da carta; não inventar dia/mês. Os valores pós-correções dependem da nova execução. A cobertura do catálogo e os IDs originalmente presentes ainda não foram validados semanticamente de maneira integral. Os seis desvios de coleção continuam documentados; não imputar cartas inexistentes no catálogo.

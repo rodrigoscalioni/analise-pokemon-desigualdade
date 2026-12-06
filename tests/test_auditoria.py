@@ -1,5 +1,5 @@
 import unittest
-from src.auditoria import auditar, candidatos_dex
+from src.auditoria import auditar, candidatos_dex, corrigir_catalogo
 
 class TestAuditoria(unittest.TestCase):
     def test_associacoes(self):
@@ -25,6 +25,17 @@ class TestAuditoria(unittest.TestCase):
         r = candidatos_dex(cartas, nomes)
         self.assertEqual([c["dex_candidato"] for c in r], [[6], [6], []])
         self.assertIsNone(cartas[0]["dexId"])
+
+    def test_correcao_preserva_origem(self):
+        origem = {"cartas": [{"id": "a-1", "name": "Heat Rotom ex", "category": "Pokemon", "dexId": None}]}
+        regras = {"dex": [{"id": "a-1", "nome": "Heat Rotom ex", "dexId": [479], "metodo": "revisao"}], "ano": []}
+        r = corrigir_catalogo(origem, regras, [{"id": "479"}])
+        self.assertIsNone(origem["cartas"][0]["dexId"])
+        self.assertEqual(r["cartas"][0]["dexId"], [479])
+        self.assertIsNone(r["cartas"][0]["dexId_original"])
+        regras["dex"][0]["nome"] = "Outro"
+        with self.assertRaises(ValueError):
+            corrigir_catalogo(origem, regras, [{"id": "479"}])
 
     def test_duplicidade_e_ausencia(self):
         c = [{"id": "a", "official": 2, "releaseDate": "invalida"}]

@@ -1,0 +1,927 @@
+{
+  "tcgdex_commit": "444a7c98bb27f7b3c70515c299fdb7f87941bb39",
+  "pokeapi_commit": "5787c890a4d0650e4c624bf1d17e5e7286b4500c",
+  "execucao_revisao": 47707463888,
+  "dex": [
+    {
+      "id": "me06-001",
+      "nome": "Heracross",
+      "dexId": [
+        214
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-002",
+      "nome": "Surskit",
+      "dexId": [
+        283
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-003",
+      "nome": "Masquerain",
+      "dexId": [
+        284
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-004",
+      "nome": "Cacnea",
+      "dexId": [
+        331
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-005",
+      "nome": "Cacturne",
+      "dexId": [
+        332
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-006",
+      "nome": "Combee",
+      "dexId": [
+        415
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-007",
+      "nome": "Vespiquen",
+      "dexId": [
+        416
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-008",
+      "nome": "Shaymin",
+      "dexId": [
+        492
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-009",
+      "nome": "Virizion",
+      "dexId": [
+        640
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-010",
+      "nome": "Wimpod",
+      "dexId": [
+        767
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-011",
+      "nome": "Mega Golisopod ex",
+      "dexId": [
+        768
+      ],
+      "metodo": "nome_com_modificador"
+    },
+    {
+      "id": "me06-012",
+      "nome": "Sprigatito",
+      "dexId": [
+        906
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-013",
+      "nome": "Floragato",
+      "dexId": [
+        907
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-014",
+      "nome": "Meowscarada ex",
+      "dexId": [
+        908
+      ],
+      "metodo": "nome_com_modificador"
+    },
+    {
+      "id": "me06-015",
+      "nome": "Smoliv",
+      "dexId": [
+        928
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-016",
+      "nome": "Dolliv",
+      "dexId": [
+        929
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-017",
+      "nome": "Arboliva",
+      "dexId": [
+        930
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-018",
+      "nome": "Growlithe",
+      "dexId": [
+        58
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-019",
+      "nome": "Arcanine",
+      "dexId": [
+        59
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-020",
+      "nome": "Magmar",
+      "dexId": [
+        126
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-021",
+      "nome": "Magmortar",
+      "dexId": [
+        467
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-022",
+      "nome": "Torkoal",
+      "dexId": [
+        324
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-023",
+      "nome": "Heat Rotom ex",
+      "dexId": [
+        479
+      ],
+      "metodo": "forma_rotom_revisada"
+    },
+    {
+      "id": "me06-024",
+      "nome": "Heatmor",
+      "dexId": [
+        631
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-025",
+      "nome": "Mantine",
+      "dexId": [
+        226
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-026",
+      "nome": "Kyogre",
+      "dexId": [
+        382
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-027",
+      "nome": "Frillish",
+      "dexId": [
+        592
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-028",
+      "nome": "Jellicent",
+      "dexId": [
+        593
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-029",
+      "nome": "Wishiwashi ex",
+      "dexId": [
+        746
+      ],
+      "metodo": "nome_com_modificador"
+    },
+    {
+      "id": "me06-030",
+      "nome": "Electabuzz",
+      "dexId": [
+        125
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-031",
+      "nome": "Electivire",
+      "dexId": [
+        466
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-032",
+      "nome": "Jolteon",
+      "dexId": [
+        135
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-033",
+      "nome": "Raikou ex",
+      "dexId": [
+        243
+      ],
+      "metodo": "nome_com_modificador"
+    },
+    {
+      "id": "me06-034",
+      "nome": "Rotom",
+      "dexId": [
+        479
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-035",
+      "nome": "Thundurus",
+      "dexId": [
+        642
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-036",
+      "nome": "Pincurchin",
+      "dexId": [
+        871
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-037",
+      "nome": "Pawmi",
+      "dexId": [
+        921
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-038",
+      "nome": "Pawmo",
+      "dexId": [
+        922
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-039",
+      "nome": "Pawmot",
+      "dexId": [
+        923
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-040",
+      "nome": "Wattrel",
+      "dexId": [
+        940
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-041",
+      "nome": "Kilowattrel",
+      "dexId": [
+        941
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-042",
+      "nome": "Miraidon",
+      "dexId": [
+        1008
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-043",
+      "nome": "Drowzee",
+      "dexId": [
+        96
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-044",
+      "nome": "Hypno",
+      "dexId": [
+        97
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-045",
+      "nome": "Giratina",
+      "dexId": [
+        487
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-046",
+      "nome": "Golett",
+      "dexId": [
+        622
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-047",
+      "nome": "Mega Golurk ex",
+      "dexId": [
+        623
+      ],
+      "metodo": "nome_com_modificador"
+    },
+    {
+      "id": "me06-048",
+      "nome": "Enamorus",
+      "dexId": [
+        905
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-049",
+      "nome": "Sandshrew",
+      "dexId": [
+        27
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-050",
+      "nome": "Sandslash",
+      "dexId": [
+        28
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-051",
+      "nome": "Onix",
+      "dexId": [
+        95
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-052",
+      "nome": "Steelix",
+      "dexId": [
+        208
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-053",
+      "nome": "Groudon",
+      "dexId": [
+        383
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-054",
+      "nome": "Landorus",
+      "dexId": [
+        645
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-055",
+      "nome": "Nidoran♀",
+      "dexId": [
+        29
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-056",
+      "nome": "Nidorina",
+      "dexId": [
+        30
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-057",
+      "nome": "Nidoqueen",
+      "dexId": [
+        31
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-058",
+      "nome": "Spinarak",
+      "dexId": [
+        167
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-059",
+      "nome": "Ariados",
+      "dexId": [
+        168
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-060",
+      "nome": "Sableye",
+      "dexId": [
+        302
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-061",
+      "nome": "Carvanha",
+      "dexId": [
+        318
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-062",
+      "nome": "Sharpedo",
+      "dexId": [
+        319
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-063",
+      "nome": "Darkrai",
+      "dexId": [
+        491
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-064",
+      "nome": "Purrloin",
+      "dexId": [
+        509
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-065",
+      "nome": "Liepard",
+      "dexId": [
+        510
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-066",
+      "nome": "Zorua",
+      "dexId": [
+        570
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-067",
+      "nome": "Zoroark ex",
+      "dexId": [
+        571
+      ],
+      "metodo": "nome_com_modificador"
+    },
+    {
+      "id": "me06-068",
+      "nome": "Inkay",
+      "dexId": [
+        686
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-069",
+      "nome": "Mega Malamar ex",
+      "dexId": [
+        687
+      ],
+      "metodo": "nome_com_modificador"
+    },
+    {
+      "id": "me06-070",
+      "nome": "Morpeko",
+      "dexId": [
+        877
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-071",
+      "nome": "Zarude",
+      "dexId": [
+        893
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-072",
+      "nome": "Druddigon",
+      "dexId": [
+        621
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-073",
+      "nome": "Jangmo-o",
+      "dexId": [
+        782
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-074",
+      "nome": "Hakamo-o",
+      "dexId": [
+        783
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-075",
+      "nome": "Kommo-o",
+      "dexId": [
+        784
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-076",
+      "nome": "Cyclizar",
+      "dexId": [
+        967
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-077",
+      "nome": "Tauros",
+      "dexId": [
+        128
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-078",
+      "nome": "Eevee",
+      "dexId": [
+        133
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-079",
+      "nome": "Delibird",
+      "dexId": [
+        225
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-080",
+      "nome": "Azurill",
+      "dexId": [
+        298
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-081",
+      "nome": "Swablu",
+      "dexId": [
+        333
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-082",
+      "nome": "Altaria",
+      "dexId": [
+        334
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-083",
+      "nome": "Kecleon",
+      "dexId": [
+        352
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-084",
+      "nome": "Mega Rayquaza ex",
+      "dexId": [
+        384
+      ],
+      "metodo": "nome_com_modificador"
+    },
+    {
+      "id": "me06-085",
+      "nome": "Tornadus",
+      "dexId": [
+        641
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-086",
+      "nome": "Fletchling",
+      "dexId": [
+        661
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-087",
+      "nome": "Fletchinder",
+      "dexId": [
+        662
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-088",
+      "nome": "Talonflame ex",
+      "dexId": [
+        663
+      ],
+      "metodo": "nome_com_modificador"
+    },
+    {
+      "id": "me06-104",
+      "nome": "Masquerain",
+      "dexId": [
+        284
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-105",
+      "nome": "Sprigatito",
+      "dexId": [
+        906
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-106",
+      "nome": "Growlithe",
+      "dexId": [
+        58
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-107",
+      "nome": "Magmortar",
+      "dexId": [
+        467
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-108",
+      "nome": "Electivire",
+      "dexId": [
+        466
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-109",
+      "nome": "Pincurchin",
+      "dexId": [
+        871
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-110",
+      "nome": "Enamorus",
+      "dexId": [
+        905
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-111",
+      "nome": "Groudon",
+      "dexId": [
+        383
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-112",
+      "nome": "Zorua",
+      "dexId": [
+        570
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-113",
+      "nome": "Inkay",
+      "dexId": [
+        686
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-114",
+      "nome": "Eevee",
+      "dexId": [
+        133
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-115",
+      "nome": "Azurill",
+      "dexId": [
+        298
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-116",
+      "nome": "Altaria",
+      "dexId": [
+        334
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-117",
+      "nome": "Kecleon",
+      "dexId": [
+        352
+      ],
+      "metodo": "nome_exato"
+    },
+    {
+      "id": "me06-118",
+      "nome": "Mega Golisopod ex",
+      "dexId": [
+        768
+      ],
+      "metodo": "nome_com_modificador"
+    },
+    {
+      "id": "me06-119",
+      "nome": "Heat Rotom ex",
+      "dexId": [
+        479
+      ],
+      "metodo": "forma_rotom_revisada"
+    },
+    {
+      "id": "me06-120",
+      "nome": "Wishiwashi ex",
+      "dexId": [
+        746
+      ],
+      "metodo": "nome_com_modificador"
+    },
+    {
+      "id": "me06-121",
+      "nome": "Raikou ex",
+      "dexId": [
+        243
+      ],
+      "metodo": "nome_com_modificador"
+    },
+    {
+      "id": "me06-122",
+      "nome": "Mega Golurk ex",
+      "dexId": [
+        623
+      ],
+      "metodo": "nome_com_modificador"
+    },
+    {
+      "id": "me06-123",
+      "nome": "Mega Malamar ex",
+      "dexId": [
+        687
+      ],
+      "metodo": "nome_com_modificador"
+    },
+    {
+      "id": "me06-124",
+      "nome": "Talonflame ex",
+      "dexId": [
+        663
+      ],
+      "metodo": "nome_com_modificador"
+    },
+    {
+      "id": "me06-135",
+      "nome": "Mega Golisopod ex",
+      "dexId": [
+        768
+      ],
+      "metodo": "nome_com_modificador"
+    },
+    {
+      "id": "me06-136",
+      "nome": "Raikou ex",
+      "dexId": [
+        243
+      ],
+      "metodo": "nome_com_modificador"
+    },
+    {
+      "id": "me06-137",
+      "nome": "Mega Golurk ex",
+      "dexId": [
+        623
+      ],
+      "metodo": "nome_com_modificador"
+    },
+    {
+      "id": "me06-138",
+      "nome": "Mega Rayquaza ex",
+      "dexId": [
+        384
+      ],
+      "metodo": "nome_com_modificador"
+    },
+    {
+      "id": "me06-141",
+      "nome": "Mega Rayquaza ex",
+      "dexId": [
+        384
+      ],
+      "metodo": "nome_com_modificador"
+    }
+  ],
+  "ano": [
+    {
+      "id": "miscp-001",
+      "nome": "Ancient Mew",
+      "ano": 2000,
+      "fonte": "https://bulbapedia.bulbagarden.net/wiki/Ancient_Mew_(The_Power_of_One_promo)"
+    }
+  ]
+}

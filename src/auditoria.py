@@ -79,8 +79,9 @@ def auditar(especies, colecoes, cartas_por_colecao):
             a += 1
             multi += len(unicos) > 1
             representacoes.update(unicos)
-            if ano is not None:
-                anos[ano] += 1
+            ano_carta = carta.get("ano_corrigido", ano)
+            if ano_carta is not None:
+                anos[ano_carta] += 1
         resumo.append({"colecao": cid, "ano": ano, "registros": len(cartas),
                        "pokemon": n, "associados": a, "total_oficial": c.get("official")})
     for tipo, contagens in [("id_carta_duplicado", ids_cartas),
@@ -129,6 +130,37 @@ def candidatos_dex(cartas, nomes):
                            "dex_candidato": sorted(ids) if len(ids) == 1 else [],
                            "metodo": metodo if len(ids) == 1 else "revisao_manual"})
     return candidatos
+
+def corrigir_catalogo(catalogo, correcoes, especies):
+    """Aplica somente correções revisadas, em cópia, sem alterar Bronze."""
+    from copy import deepcopy
+    resultado = deepcopy(catalogo)
+    validos = {int(e["id"]) for e in especies}
+    cartas = {c["id"]: c for c in resultado["cartas"]}
+    if len(cartas) != len(resultado["cartas"]):
+        raise ValueError("IDs de cartas duplicados")
+    vistos = set()
+    for regra in correcoes["dex"]:
+        ident = regra["id"]
+        if ident in vistos:
+            raise ValueError(f"Correção duplicada: {ident}")
+        vistos.add(ident)
+        c = cartas[ident]
+        if c["name"] != regra["nome"] or c["category"] != "Pokemon" or c.get("dexId"):
+            raise ValueError(f"Correção não corresponde à origem: {ident}")
+        dex = regra["dexId"]
+        if not dex or len(set(dex)) != len(dex) or any(type(i) is not int or i not in validos for i in dex):
+            raise ValueError(f"Dex inválido em correção: {ident}")
+        c["dexId_original"] = c.get("dexId")
+        c["dexId"] = dex
+        c["metodo_associacao"] = regra["metodo"]
+    for regra in correcoes["ano"]:
+        c = cartas[regra["id"]]
+        if c["name"] != regra["nome"]:
+            raise ValueError("Correção temporal não corresponde à origem")
+        c["ano_corrigido"] = regra["ano"]
+        c["fonte_ano_corrigido"] = regra["fonte"]
+    return resultado
 
 def main():
     fontes = json.loads((ROOT / "config/fontes.json").read_text())
@@ -184,6 +216,17 @@ def main():
     print("CANDIDATOS PARA REVISÃO (não aplicados):")
     for c in candidatos:
         print(c["carta"], c["nome"], c["dex_candidato"], c["metodo"])
+    correcoes = json.loads((ROOT / "config/correcoes.json").read_text())
+    if correcoes["tcgdex_commit"] != fontes["tcgdex"]["commit"] or correcoes["pokeapi_commit"] != fontes["pokedex"]["commit"]:
+        raise ValueError("Correções requerem revisão para as novas versões das fontes")
+    corrigido = corrigir_catalogo(catalogo, correcoes, especies)
+    cartas_corrigidas = {c["id"]: [] for c in colecoes}
+    for c in corrigido["cartas"]:
+        cartas_corrigidas[c["setId"]].append(c)
+    apos = auditar(especies, colecoes, cartas_corrigidas)
+    relatorio["apos_correcoes"] = {k: v for k, v in apos.items() if k != "por_colecao"}
+    if apos["associados"] != apos["pokemon"]:
+        raise ValueError("Persistem cartas de Pokémon sem associação")
     relatorio["exclusoes_colecoes"] = catalogo["excluidos"]
     relatorio["registros_exportados"] = len(catalogo["cartas"])
     relatorio["status"] = "auditoria estrutural; não certifica exatidão semântica nem licença"
