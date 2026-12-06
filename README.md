@@ -10,7 +10,7 @@ Investigar concentração, desigualdade histórica, diferenças entre gerações
 
 ## Metodologia
 
-A unidade principal é a carta catalogada por coleção e número; as espécies são identificadas pelo número da Pokédex Nacional. Indicadores incluem Gini, Lorenz, concentração e taxas ajustadas por exposição. Consulte o [protocolo preliminar](docs/metodologia.md).
+A unidade principal é a carta catalogada por coleção e número; as espécies são identificadas pelo número da Pokédex Nacional. O indicador individual principal é o IRI (representação em relação à média global), complementado pelo IRIA (ajustado por exposição), IRG (dentro da geração), IR (por geração), Gini, Lorenz e concentração. A publicação prevê uma ficha interativa por espécie. Consulte o [protocolo preliminar](docs/metodologia.md).
 
 ## Fontes candidatas
 
