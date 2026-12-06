@@ -1,0 +1,39 @@
+# Auditoria das fontes — 06/12/2026
+
+Status: amostral, não concluída.
+
+## Versões
+- Pokémon TCG Data: [90f27d0](https://github.com/PokemonTCG/pokemon-tcg-data/tree/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072).
+- TCGdex: [444a7c9](https://github.com/tcgdex/cards-database/tree/444a7c98bb27f7b3c70515c299fdb7f87941bb39).
+- PokéAPI: [5787c89](https://github.com/PokeAPI/pokeapi/tree/5787c890a4d0650e4c624bf1d17e5e7286b4500c).
+
+## PokéAPI
+data/v2/csv/pokemon_species.csv contém 1025 registros; generations.csv contém 9. Contagem por generation_id: 151,100,135,107,156,72,88,96,120. version_groups.csv contém 32 registros, mas não fornece datas de introdução por espécie. Estas datas ainda precisam de fonte complementar verificável. Não assumir que todas as espécies de uma geração foram introduzidas juntas.
+
+## Pokémon TCG Data
+sets/en.json contém 177 coleções, com 20671 cartas declaradas (todas as categorias). Amostra de cards/en/{id}.json: filtro supertype = Pokémon; presença de array nationalPokedexNumbers não vazio.
+| Coleção ID | Pokémon | Identificador presente |
+|---|---:|---:|
+| base1 |69|69|
+| neo1 |81|81|
+| ex1 |87|87|
+| dp1 |107|107|
+| bw1 |94|94|
+| xy1 |120|120|
+| sm1 |130|130|
+| sm10 |196|196|
+| swsh1 |173|173|
+| sv1 |209|209|
+| me6 |114|114|
+| Total |1380|1380|
+
+Amostra intencional por era, não probabilística; não extrapolar completude para todas as coleções. Presença não equivale à validade semântica. sm10-20 Reshiram & Charizard-GX possui IDs 6 e 643.
+
+## TCGdex
+Inspeção de data/Base/Base Set/4.ts e data/Sun & Moon/Unbroken Bonds/20.ts: dexId [6] e [6,643], respectivamente, concordantes com Pokémon TCG Data. Estrutura TypeScript, licença MIT declarada na raiz conforme auditoria anterior. Não implica licença irrestrita para imagens e marcas.
+
+## Decisão provisória
+Usar PokéAPI como dimensão de espécies e Pokémon TCG Data como primeiro insumo de auditoria integral pela facilidade do JSON e identificação direta. TCGdex como validação cruzada e candidato a fonte principal/complementar, condicionado à exportação estruturada e cobertura. Direitos de uso dos dados do Pokémon TCG Data pendentes (LICENSE não localizado na raiz na inspeção anterior). Nenhuma base integral republicada.
+
+## Critérios de conclusão
+Inventariar integralmente cartas e coleções; reconciliar totais, testar unicidade de IDs e chaves, validade dos IDs de espécies, ausência de mapeamento, duplicidades, cartas multiespécies, datas e cobertura temporal. Comparar fontes por coleção e número com mapeamento explícito, sem união cega. Registrar hashes SHA-256 e versão de cada insumo, divergências e restrições de uso. Auditar datas de elegibilidade e classificação de artes especiais. Não calcular índices definitivos antes de resolver ou quantificar lacunas. A extração integral e os testes automatizados ainda não foram executados.
