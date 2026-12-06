@@ -1,6 +1,6 @@
 # Auditoria das fontes — 06/12/2026
 
-Status: amostral, não concluída.
+Status: amostral, não concluída. Os resultados do Pokémon TCG Data abaixo são históricos e não integram o pipeline vigente.
 
 ## Versões
 - Pokémon TCG Data: [90f27d0](https://github.com/PokemonTCG/pokemon-tcg-data/tree/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072).
@@ -32,8 +32,8 @@ Amostra intencional por era, não probabilística; não extrapolar completude pa
 ## TCGdex
 Inspeção de data/Base/Base Set/4.ts e data/Sun & Moon/Unbroken Bonds/20.ts: dexId [6] e [6,643], respectivamente, concordantes com Pokémon TCG Data. Estrutura TypeScript, licença MIT declarada na raiz conforme auditoria anterior. Não implica licença irrestrita para imagens e marcas.
 
-## Decisão provisória
-Usar PokéAPI como dimensão de espécies e Pokémon TCG Data como primeiro insumo de auditoria integral pela facilidade do JSON e identificação direta. TCGdex como validação cruzada e candidato a fonte principal/complementar, condicionado à exportação estruturada e cobertura. Direitos de uso dos dados do Pokémon TCG Data pendentes (LICENSE não localizado na raiz na inspeção anterior). Nenhuma base integral republicada.
+## Decisão aprovada
+TCGdex é a única fonte de cartas; PokéAPI é a dimensão de espécies. Pokémon TCG Data foi retirado da configuração operacional. Exportação direta de módulos TypeScript do commit fixado, com Bun; sem consulta a API mutável. Segue os critérios de idioma do catálogo upstream (nome em inglês na carta e coleção), exclui série tcgp e usa apenas dexId, não cameoDexIds. Total oficial da coleção não é total observado, pois pode excluir cartas secretas. Datas localizadas sem inglês ficam ausentes para revisão. Direitos de imagens e marcas continuam pendentes.
 
 ## Critérios de conclusão
-Inventariar integralmente cartas e coleções; reconciliar totais, testar unicidade de IDs e chaves, validade dos IDs de espécies, ausência de mapeamento, duplicidades, cartas multiespécies, datas e cobertura temporal. Comparar fontes por coleção e número com mapeamento explícito, sem união cega. Registrar hashes SHA-256 e versão de cada insumo, divergências e restrições de uso. Auditar datas de elegibilidade e classificação de artes especiais. Não calcular índices definitivos antes de resolver ou quantificar lacunas. A extração integral e os testes automatizados ainda não foram executados.
+Inventariar integralmente cartas e coleções; reconciliar totais, testar unicidade de IDs e chaves, validade dos IDs de espécies, ausência de mapeamento, duplicidades, cartas multiespécies, datas e cobertura temporal. Verificar cobertura e consistência do TCGdex; não unir fontes de cartas. Registrar hashes SHA-256 e versão de cada insumo, divergências e restrições de uso. Auditar datas de elegibilidade e classificação de artes especiais. Não calcular índices definitivos antes de resolver ou quantificar lacunas. A extração integral e os testes automatizados ainda não foram executados.

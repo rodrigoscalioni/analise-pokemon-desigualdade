@@ -2,7 +2,7 @@
 import csv
 import hashlib
 import json
-import re
+import subprocess
 import time
 from collections import Counter
 from datetime import date, datetime, timezone
@@ -46,26 +46,26 @@ def auditar(especies, colecoes, cartas_por_colecao):
             ano = None
             problemas.append({"colecao": cid, "tipo": "data_invalida"})
         cartas = cartas_por_colecao[cid]
-        if len(cartas) != c.get("total"):
-            problemas.append({"colecao": cid, "tipo": "total_divergente",
-                              "declarado": c.get("total"), "observado": len(cartas)})
+        if c.get("official") is not None and len(cartas) < c["official"]:
+            problemas.append({"colecao": cid, "tipo": "abaixo_total_oficial",
+                              "declarado": c["official"], "observado": len(cartas)})
         n = a = 0
         for carta in cartas:
             ident = carta.get("id")
             ids_cartas[ident] += 1
-            numero = carta.get("number")
+            numero = carta.get("localId")
             chaves[(cid, numero)] += 1
             if not ident or not numero:
                 problemas.append({"colecao": cid, "carta": ident, "tipo": "chave_ausente"})
             if not ident or not ident.startswith(cid + "-"):
                 problemas.append({"colecao": cid, "carta": ident, "tipo": "id_colecao_inconsistente"})
-            categoria = carta.get("supertype", "ausente")
+            categoria = carta.get("category", "ausente")
             categorias[categoria] += 1
-            if categoria != "Pokémon":
+            if categoria != "Pokemon":
                 continue
             pokemon += 1
             n += 1
-            dex = carta.get("nationalPokedexNumbers")
+            dex = carta.get("dexId")
             if not isinstance(dex, list) or not dex:
                 problemas.append({"carta": ident, "tipo": "dex_ausente"})
                 continue
@@ -82,7 +82,7 @@ def auditar(especies, colecoes, cartas_por_colecao):
             if ano is not None:
                 anos[ano] += 1
         resumo.append({"colecao": cid, "ano": ano, "registros": len(cartas),
-                       "pokemon": n, "associados": a})
+                       "pokemon": n, "associados": a, "total_oficial": c.get("official")})
     for tipo, contagens in [("id_carta_duplicado", ids_cartas),
                             ("chave_duplicada", chaves), ("colecao_duplicada", ids_colecoes)]:
         problemas.extend({"tipo": tipo, "chave": k, "quantidade": v}
@@ -107,17 +107,46 @@ def main():
     manifesto = []
     especies = list(csv.DictReader(baixar(fontes["pokedex"],
         "data/v2/csv/pokemon_species.csv", bruto / "pokedex/pokemon_species.csv", manifesto).splitlines()))
-    colecoes = json.loads(baixar(fontes["tcg"], "sets/en.json",
-        bruto / "tcg/sets/en.json", manifesto))
-    cartas = {}
-    for c in colecoes:
-        cid = c["id"]
-        if not re.fullmatch(r"[a-zA-Z0-9_-]+", cid):
-            raise ValueError(f"Identificador de coleção inválido: {cid}")
-        caminho = f"cards/en/{cid}.json"
-        cartas[cid] = json.loads(baixar(fontes["tcg"], caminho,
-            bruto / "tcg" / caminho, manifesto))
+    # Checkout isolado e fixado no commit aprovado; não usa a API mutável.
+    fonte = fontes["tcgdex"]
+    checkout = bruto / "tcgdex/repositorio"
+    checkout.mkdir(parents=True, exist_ok=True)
+    def git(*args):
+        return subprocess.run(["git", "-C", str(checkout), *args],
+                              check=True, capture_output=True, text=True).stdout.strip()
+    git("init")
+    git("fetch", "--depth=1", f"https://github.com/{fonte['repo']}.git", fonte["commit"])
+    git("checkout", "--detach", "FETCH_HEAD")
+    if git("rev-parse", "HEAD") != fonte["commit"]:
+        raise RuntimeError("Commit da fonte divergente")
+    # Dependências da origem resolvidas pelo lockfile; exportação sem API.
+    subprocess.run(["bun", "install", "--frozen-lockfile"], cwd=checkout, check=True)
+    destino = bruto / "tcgdex/exportacao"
+    subprocess.run(["bun", str(ROOT / "src/exportar_tcgdex.ts"),
+                    str(checkout), str(destino)], check=True)
+    catalogo_path = destino / "catalogo.json"
+    dados = catalogo_path.read_bytes()
+    manifesto.append({"arquivo": str(catalogo_path.relative_to(ROOT)),
+                      "repo": fonte["repo"], "commit": fonte["commit"],
+                      "sha256": hashlib.sha256(dados).hexdigest(), "bytes": len(dados),
+                      "tipo": "exportacao_derivada"})
+    # Hash dos arquivos de origem efetivamente disponíveis no checkout.
+    for arquivo in sorted((checkout / "data").rglob("*.ts")):
+        bytes_arquivo = arquivo.read_bytes()
+        manifesto.append({"arquivo": str(arquivo.relative_to(ROOT)),
+                          "commit": fonte["commit"],
+                          "sha256": hashlib.sha256(bytes_arquivo).hexdigest(),
+                          "bytes": len(bytes_arquivo)})
+    catalogo = json.loads(dados)
+    colecoes = catalogo["colecoes"]
+    cartas = {c["id"]: [] for c in colecoes}
+    for c in catalogo["cartas"]:
+        if c["setId"] not in cartas:
+            raise ValueError(f"Carta sem coleção exportada: {c['id']}")
+        cartas[c["setId"]].append(c)
     relatorio = auditar(especies, colecoes, cartas)
+    relatorio["exclusoes_colecoes"] = catalogo["excluidos"]
+    relatorio["registros_exportados"] = len(catalogo["cartas"])
     relatorio["status"] = "auditoria estrutural; não certifica exatidão semântica nem licença"
     relatorio["extraido_em"] = datetime.now(timezone.utc).isoformat()
     relatorio["fontes"] = fontes
