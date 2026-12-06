@@ -1,0 +1,14 @@
+{
+  "tcg": {
+    "repo": "PokemonTCG/pokemon-tcg-data",
+    "commit": "90f27d0e14cefe48ccb2b8922a7a356b2fcf0072"
+  },
+  "pokedex": {
+    "repo": "PokeAPI/pokeapi",
+    "commit": "5787c890a4d0650e4c624bf1d17e5e7286b4500c"
+  },
+  "tcgdex": {
+    "repo": "tcgdex/cards-database",
+    "commit": "444a7c98bb27f7b3c70515c299fdb7f87941bb39"
+  }
+}
