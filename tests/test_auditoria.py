@@ -1,5 +1,5 @@
 import unittest
-from src.auditoria import auditar
+from src.auditoria import auditar, candidatos_dex
 
 class TestAuditoria(unittest.TestCase):
     def test_associacoes(self):
@@ -16,6 +16,15 @@ class TestAuditoria(unittest.TestCase):
         self.assertEqual(r["incidencias_provisorias"], 2)
         self.assertEqual(r["especies_sem_associacao_observada"], 1)
         self.assertEqual(r["problemas_por_tipo"], {"dex_invalido": 1})
+
+    def test_candidatos_sem_imputacao(self):
+        nomes = [{"name": "Charizard", "local_language_id": "9", "pokemon_species_id": "6"}]
+        cartas = [{"id": "a-1", "name": "Mega Charizard ex", "category": "Pokemon", "dexId": None},
+                  {"id": "a-2", "name": "Charizard", "category": "Pokemon"},
+                  {"id": "a-3", "name": "Charizard & Outro", "category": "Pokemon"}]
+        r = candidatos_dex(cartas, nomes)
+        self.assertEqual([c["dex_candidato"] for c in r], [[6], [6], []])
+        self.assertIsNone(cartas[0]["dexId"])
 
     def test_duplicidade_e_ausencia(self):
         c = [{"id": "a", "official": 2, "releaseDate": "invalida"}]

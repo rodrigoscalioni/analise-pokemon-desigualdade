@@ -99,6 +99,37 @@ def auditar(especies, colecoes, cartas_por_colecao):
             "por_colecao": resumo, "problemas": problemas,
             "problemas_por_tipo": dict(Counter(p["tipo"] for p in problemas))}
 
+def candidatos_dex(cartas, nomes):
+    """Sugere associações unívocas por nome; nunca modifica a origem."""
+    indice = {}
+    for linha in nomes:
+        if linha["local_language_id"] == "9":
+            indice.setdefault(linha["name"].casefold(), set()).add(int(linha["pokemon_species_id"]))
+    candidatos = []
+    for carta in cartas:
+        if carta.get("category") != "Pokemon" or carta.get("dexId"):
+            continue
+        nome = carta["name"]
+        # Primeiro, nome literal; depois, apenas modificadores explícitos.
+        busca = nome
+        metodo = "nome_exato"
+        ids = indice.get(busca.casefold(), set())
+        if not ids:
+            for prefixo in ("Mega ", "Alolan ", "Galarian ", "Hisuian ", "Paldean "):
+                if busca.startswith(prefixo):
+                    busca = busca[len(prefixo):]
+                    break
+            for sufixo in (" ex", " EX", "-GX", " GX", " VMAX", " VSTAR", " V"):
+                if busca.endswith(sufixo):
+                    busca = busca[:-len(sufixo)]
+                    break
+            ids = indice.get(busca.casefold(), set())
+            metodo = "nome_com_modificador"
+        candidatos.append({"carta": carta["id"], "nome": nome, "origem": carta.get("origem"),
+                           "dex_candidato": sorted(ids) if len(ids) == 1 else [],
+                           "metodo": metodo if len(ids) == 1 else "revisao_manual"})
+    return candidatos
+
 def main():
     fontes = json.loads((ROOT / "config/fontes.json").read_text())
     bruto = ROOT / "data/bronze"
@@ -107,6 +138,8 @@ def main():
     manifesto = []
     especies = list(csv.DictReader(baixar(fontes["pokedex"],
         "data/v2/csv/pokemon_species.csv", bruto / "pokedex/pokemon_species.csv", manifesto).splitlines()))
+    nomes = list(csv.DictReader(baixar(fontes["pokedex"],
+        "data/v2/csv/pokemon_species_names.csv", bruto / "pokedex/pokemon_species_names.csv", manifesto).splitlines()))
     # Checkout isolado e fixado no commit aprovado; não usa a API mutável.
     fonte = fontes["tcgdex"]
     checkout = bruto / "tcgdex/repositorio"
@@ -145,6 +178,12 @@ def main():
             raise ValueError(f"Carta sem coleção exportada: {c['id']}")
         cartas[c["setId"]].append(c)
     relatorio = auditar(especies, colecoes, cartas)
+    candidatos = candidatos_dex(catalogo["cartas"], nomes)
+    relatorio["candidatos_dex_por_metodo"] = dict(Counter(c["metodo"] for c in candidatos))
+    (saida / "revisao_dex.json").write_text(json.dumps(candidatos, ensure_ascii=False, indent=2), encoding="utf-8")
+    print("CANDIDATOS PARA REVISÃO (não aplicados):")
+    for c in candidatos:
+        print(c["carta"], c["nome"], c["dex_candidato"], c["metodo"])
     relatorio["exclusoes_colecoes"] = catalogo["excluidos"]
     relatorio["registros_exportados"] = len(catalogo["cartas"])
     relatorio["status"] = "auditoria estrutural; não certifica exatidão semântica nem licença"
