@@ -32,7 +32,20 @@ Cobertura, versões e direitos de uso serão auditados antes da implementação.
 
 ## Arquitetura proposta
 
-Python, Pandas, DuckDB e Parquet; camadas Bronze, Silver e Gold; publicação estática no site Astro. Instruções de execução serão adicionadas com o pipeline. Não há resultados empíricos ainda.
+Python, Pandas, DuckDB e Parquet; camadas Bronze, Silver e Gold; publicação estática no site Astro. A auditoria inicial utiliza apenas a biblioteca padrão do Python 3.12. Não há resultados empíricos ainda.
+
+## Execução da auditoria
+
+Na raiz do repositório:
+
+```bash
+python -m unittest discover -s tests -v
+python -m src.auditoria
+```
+
+A extração requer acesso HTTPS ao GitHub e utiliza versões fixadas em `config/fontes.json`. Os arquivos originais ficam em `data/bronze/`, ignorados pelo Git. Os relatórios são gerados em `outputs/`.
+
+No GitHub, abra **Actions → Auditoria das fontes → Run workflow**. Alterações no pipeline também acionam o workflow. Os relatórios ficam disponíveis como artefato `auditoria-fontes` por 14 dias. A auditoria estrutural não certifica a correção semântica dos identificadores ou direitos de uso. TCGdex, datas de elegibilidade e artes especiais ainda exigem avaliação adicional.
 
 ## Licenciamento
 
