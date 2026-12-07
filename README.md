@@ -8,7 +8,7 @@ Categoria editorial prevista: **Pop**, primeira análise da categoria.
 
 ## Objetivo
 
-Investigar concentração, desigualdade histórica, diferenças entre gerações e tempo de espera por novas cartas. Representação editorial não equivale a popularidade, vendas ou tiragem.
+Investigar concentração, desigualdade histórica e diferenças entre gerações. A análise temporal é exploratória; intervalos entre novas cartas ficam como aprofundamento futuro. Representação editorial não equivale a popularidade, vendas ou tiragem.
 
 ## Metodologia
 
@@ -19,7 +19,7 @@ A unidade principal é a carta catalogada por coleção e número; as espécies 
 - [TCGdex](https://github.com/tcgdex/cards-database)
 - [PokéAPI](https://github.com/PokeAPI/pokeapi)
 
-TCGdex é a única fonte de cartas; PokéAPI é o cadastro de espécies. Cobertura e direitos de uso serão auditados.
+TCGdex é a única fonte de cartas; PokéAPI é o cadastro de espécies. Cobertura estrutural auditada, com limitações documentadas. Licenças e riscos de terceiros inventariados em [licenciamento](docs/licenciamento.md).
 
 ## Roteiro
 
@@ -32,12 +32,13 @@ TCGdex é a única fonte de cartas; PokéAPI é o cadastro de espécies. Cobertu
 - [x] Consolidação Gold (execução validada)
 - [x] Primeira versão da narrativa editorial e plano de visualizações
 - [x] Implementação das visualizações e testes iniciais no navegador
-- [ ] Revisão técnica final e licenciamento
+- [x] Reteste do ranking e inventário de licenças
+- [ ] Revisão de acessibilidade e decisão de direitos das silhuetas
 - [ ] Revisão e publicação
 
 ## Arquitetura proposta
 
-Python, Pandas, DuckDB e Parquet; camadas Bronze, Silver e Gold; publicação estática no site Astro. A auditoria usa Python 3.12 e Bun 1.3.5 para exportar os módulos TypeScript congelados. A camada Silver é construída com DuckDB e Parquet. Ainda não há resultados estatísticos definitivos.
+Python, DuckDB e Parquet; camadas Bronze, Silver e Gold; publicação estática no site Astro. A auditoria usa Python 3.12 e Bun 1.3.5 para exportar os módulos TypeScript congelados. A camada Silver é construída com DuckDB e Parquet. Resultados acumulados disponíveis na Gold; resultados temporais são exploratórios.
 
 ## Execução da auditoria
 
@@ -68,6 +69,8 @@ A [narrativa editorial](docs/narrativa_editorial.md) e o [plano de visualizaçõ
 ## Protótipo para revisão
 
 Execute `python -m src.prototipo` após a Gold. Abra `outputs/prototipo-pokemon.html` no navegador. O HTML é independente e não consulta APIs. O workflow também disponibiliza o artefato `prototipo-pokemon`. A integração Astro ainda não foi realizada; consulte [requisitos de revisão](docs/prototipo.md).
+
+Consulte o [registro da revisão técnica](docs/revisao_final.md) e as [pendências de direitos](docs/licenciamento.md).
 
 ## Licenciamento
 

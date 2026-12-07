@@ -1,6 +1,6 @@
 # Auditoria das fontes — 06/12/2026
 
-Status: amostral, não concluída. Os resultados do Pokémon TCG Data abaixo são históricos e não integram o pipeline vigente.
+Status: registro histórico da auditoria amostral inicial. A auditoria estrutural integral foi executada posteriormente; consulte as camadas Silver/Gold e a revisão final. Os resultados do Pokémon TCG Data abaixo são históricos e não integram o pipeline vigente.
 
 ## Versões
 - Pokémon TCG Data: [90f27d0](https://github.com/PokemonTCG/pokemon-tcg-data/tree/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072).
@@ -36,4 +36,4 @@ Inspeção de data/Base/Base Set/4.ts e data/Sun & Moon/Unbroken Bonds/20.ts: de
 TCGdex é a única fonte de cartas; PokéAPI é a dimensão de espécies. Pokémon TCG Data foi retirado da configuração operacional. Exportação direta de módulos TypeScript do commit fixado, com Bun; sem consulta a API mutável. Segue os critérios de idioma do catálogo upstream (nome em inglês na carta e coleção), exclui série tcgp e usa apenas dexId, não cameoDexIds. Total oficial da coleção não é total observado, pois pode excluir cartas secretas. Datas localizadas sem inglês ficam ausentes para revisão. Direitos de imagens e marcas continuam pendentes.
 
 ## Critérios de conclusão
-Inventariar integralmente cartas e coleções; reconciliar totais, testar unicidade de IDs e chaves, validade dos IDs de espécies, ausência de mapeamento, duplicidades, cartas multiespécies, datas e cobertura temporal. Verificar cobertura e consistência do TCGdex; não unir fontes de cartas. Registrar hashes SHA-256 e versão de cada insumo, divergências e restrições de uso. Auditar datas de elegibilidade e classificação de artes especiais. Não calcular índices definitivos antes de resolver ou quantificar lacunas. A extração integral e os testes automatizados ainda não foram executados.
+Inventariar integralmente cartas e coleções; reconciliar totais, testar unicidade de IDs e chaves, validade dos IDs de espécies, ausência de mapeamento, duplicidades, cartas multiespécies, datas e cobertura temporal. Verificar cobertura e consistência do TCGdex; não unir fontes de cartas. Registrar hashes SHA-256 e versão de cada insumo, divergências e restrições de uso. Auditar datas de elegibilidade e classificação de artes especiais. Não calcular índices definitivos antes de resolver ou quantificar lacunas. Na etapa inicial ainda não haviam sido executados. A execução 47737634129 confirma extração, auditoria, Silver, EDA, temporal, Gold e 16 testes aprovados. A cobertura semântica integral e datas individuais permanecem limitações.

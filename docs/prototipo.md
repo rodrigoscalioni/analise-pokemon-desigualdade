@@ -14,3 +14,5 @@ Execução 47736699636, commit a4d99f2, artefato 16023308797: sucesso. HTML extr
 
 ## Ajuste após teste do autor
 Após esclarecimento do autor, a busca por número no ranking continua sendo pelo identificador nacional (50 ou #50 = Diglett), não pela posição histórica. O rótulo exibe posição e número da Pokédex separadamente. Controle independente de quantidade (20, 50, 100, todas) e contagem de resultados. Escala das barras permanece global por métrica, inclusive ao filtrar. Nova execução pendente.
+
+Reteste da busca na execução 47737634129 aprovado nas três larguras, conforme docs/revisao_final.md. Avisos de licenças incorporados nesta revisão, nova execução pendente. Direitos das silhuetas e leitor de tela ainda não resolvidos.
