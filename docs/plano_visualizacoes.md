@@ -36,3 +36,6 @@ Reportagem responsiva, editorial e minimalista. Fundo off-white #F7F6F0, texto #
 
 ## Fora do escopo desta versão
 Taxonomia de artes especiais, análise de tipos, intervalos entre cartas, explicação comprovada das formas de Unown e auditoria individual completa de datas. Podem ser aprofundamentos futuros; não devem ser improvisados na interface.
+
+## Direção visual aprovada — revisão 0.2.0
+A proposta visual em silhuetas monocromáticas foi aprovada pelo autor. Para implementação, adotam-se motivos geométricos de referência (raio, chama, glifo, máscara abstrata e cartas genéricas) em SVG próprio, sem copiar os contornos exatos dos personagens, sprites, logotipos, embalagens ou cartas oficiais. Uso pontual na abertura, pódio, exposição e coleções. Os desenhos não são indicadores quantitativos; as contagens do pódio vêm da Gold. A Pokédex permanece centrada em dados. A opção reduz dependência de material de terceiros, mas não elimina possíveis questões de propriedade intelectual; a revisão de direitos permanece pendente. Sem imagens obtidas de APIs externas.
