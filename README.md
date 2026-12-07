@@ -62,6 +62,10 @@ A camada Gold produz agregados JSON para futura integração com Astro. Consulte
 
 A [narrativa editorial](docs/narrativa_editorial.md) e o [plano de visualizações](docs/plano_visualizacoes.md) são a referência para o protótipo, ainda não publicado.
 
+## Protótipo para revisão
+
+Execute `python -m src.prototipo` após a Gold. Abra `outputs/prototipo-pokemon.html` no navegador. O HTML é independente e não consulta APIs. O workflow também disponibiliza o artefato `prototipo-pokemon`. A integração Astro ainda não foi realizada; consulte [requisitos de revisão](docs/prototipo.md).
+
 ## Licenciamento
 
 Código e documentação técnica: [MIT](LICENSE). Conteúdo editorial, incluindo `docs/narrativa_editorial.md`, e infográficos autorais: direitos reservados salvo indicação contrária. Dados, marcas e imagens de terceiros sujeitos às condições dos titulares. Projeto sem afiliação oficial com Pokémon.

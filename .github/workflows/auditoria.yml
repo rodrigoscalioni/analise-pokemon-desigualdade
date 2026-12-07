@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'src/**'
+      - 'web/**'
       - 'tests/**'
       - 'config/**'
       - 'requirements.txt'
@@ -36,6 +37,10 @@ jobs:
         run: python -m src.temporal
       - name: Construir camada Gold
         run: python -m src.gold
+      - name: Verificar sintaxe JavaScript
+        run: node --check web/prototipo/interacoes.js
+      - name: Gerar protótipo interativo
+        run: python -m src.prototipo
       - name: Publicar relatório como artefato
         if: always()
         uses: actions/upload-artifact@v4
@@ -59,5 +64,13 @@ jobs:
         with:
           name: gold-representacao
           path: data/gold/*.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Publicar protótipo para revisão
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prototipo-pokemon
+          path: outputs/prototipo-pokemon.html
           if-no-files-found: error
           retention-days: 14
