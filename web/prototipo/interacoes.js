@@ -18,18 +18,18 @@ for(const [id,key]of [[25,"pika"],[891,"kubfu"]]){const s=porId.get(id);$(key).t
 $("stats").append(stat(num(D.contagens.dim_especie),"espécies"),stat(num(D.contagens.fato_carta),"cartas de Pokémon"),stat(num(D.resumo.incidencias),"incidências"),stat(num(D.resumo.media,2),"média por espécie"));
 for(let g=1;g<=9;g++){opt($("rank-geracao"),g,g+"ª geração");opt($("dex-geracao"),g,g+"ª geração")}
 let limite=20;
-// No ranking, números sem # significam posição histórica; # identifica a espécie.
+// A busca numérica usa a Pokédex Nacional, com ou sem #.
 function filtrarRanking(busca,ger){
   const q=norm(busca);
-  return especies.filter(s=>(!ger||s.geracao===Number(ger))&&(!q||(/^#\d+$/.test(q)?s.id_pokedex===Number(q.slice(1)):/^\d+$/.test(q)?s.ranking===Number(q):norm(s.nome).includes(q))));
+  return especies.filter(s=>(!ger||s.geracao===Number(ger))&&(!q||(/^#?\d+$/.test(q)?s.id_pokedex===Number(q.replace(/^#/,"")):norm(s.nome).includes(q))));
 }
 function ranking(){
   const met=$("rank-metrica").value;
   const rows=filtrarRanking($("rank-busca").value,$("rank-geracao").value).sort((a,b)=>(b[met]??-1)-(a[met]??-1)||a.id_pokedex-b.id_pokedex);
   const max=Math.max(1,...especies.map(s=>s[met]??0));
   $("rank-total").textContent="Exibindo "+num(Math.min(limite,rows.length))+" de "+num(rows.length)+" espécies encontradas";
-  if(!rows.length){$("rank").replaceChildren(el("p","Nenhuma espécie encontrada. Uma posição pode não existir em razão de empates."));$("rank-mais").hidden=true;return}
-  barras($("rank"),rows.slice(0,limite).map(s=>({n:s.ranking+"º · "+s.nome,v:s[met]??0,alt:s.id_pokedex===25})),max,v=>num(v,met==="representacoes"?0:2),met!=="representacoes"?1:null);
+  if(!rows.length){$("rank").replaceChildren(el("p","Nenhuma espécie encontrada. Confira o nome, número da Pokédex e filtro de geração."));$("rank-mais").hidden=true;return}
+  barras($("rank"),rows.slice(0,limite).map(s=>({n:s.ranking+"º · "+s.nome+" (#"+String(s.id_pokedex).padStart(4,"0")+")",v:s[met]??0,alt:s.id_pokedex===25})),max,v=>num(v,met==="representacoes"?0:2),met!=="representacoes"?1:null);
   $("rank-mais").hidden=rows.length<=limite;
 }
 for(const id of ["rank-busca","rank-geracao","rank-metrica","rank-limite"])$(id).addEventListener("input",()=>{limite=Number($("rank-limite").value);ranking()});
