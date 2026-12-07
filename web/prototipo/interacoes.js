@@ -18,8 +18,22 @@ for(const [id,key]of [[25,"pika"],[891,"kubfu"]]){const s=porId.get(id);$(key).t
 $("stats").append(stat(num(D.contagens.dim_especie),"espécies"),stat(num(D.contagens.fato_carta),"cartas de Pokémon"),stat(num(D.resumo.incidencias),"incidências"),stat(num(D.resumo.media,2),"média por espécie"));
 for(let g=1;g<=9;g++){opt($("rank-geracao"),g,g+"ª geração");opt($("dex-geracao"),g,g+"ª geração")}
 let limite=20;
-function ranking(){const met=$("rank-metrica").value;const rows=filtro($("rank-busca").value,$("rank-geracao").value).sort((a,b)=>(b[met]??-1)-(a[met]??-1)||a.id_pokedex-b.id_pokedex);const max=Math.max(1,...rows.map(s=>s[met]??0));if(!rows.length){$("rank").replaceChildren(el("p","Nenhuma espécie encontrada."));$("rank-mais").hidden=true;return}barras($("rank"),rows.slice(0,limite).map(s=>({n:s.ranking+"º · "+s.nome,v:s[met]??0,alt:s.id_pokedex===25})),max,v=>num(v,met==="representacoes"?0:2),met!=="representacoes"?1:null);$("rank-mais").hidden=rows.length<=limite}
-for(const id of ["rank-busca","rank-geracao","rank-metrica"])$(id).addEventListener("input",()=>{limite=20;ranking()});$("rank-mais").addEventListener("click",()=>{limite+=20;ranking()});ranking();
+// No ranking, números sem # significam posição histórica; # identifica a espécie.
+function filtrarRanking(busca,ger){
+  const q=norm(busca);
+  return especies.filter(s=>(!ger||s.geracao===Number(ger))&&(!q||(/^#\d+$/.test(q)?s.id_pokedex===Number(q.slice(1)):/^\d+$/.test(q)?s.ranking===Number(q):norm(s.nome).includes(q))));
+}
+function ranking(){
+  const met=$("rank-metrica").value;
+  const rows=filtrarRanking($("rank-busca").value,$("rank-geracao").value).sort((a,b)=>(b[met]??-1)-(a[met]??-1)||a.id_pokedex-b.id_pokedex);
+  const max=Math.max(1,...especies.map(s=>s[met]??0));
+  $("rank-total").textContent="Exibindo "+num(Math.min(limite,rows.length))+" de "+num(rows.length)+" espécies encontradas";
+  if(!rows.length){$("rank").replaceChildren(el("p","Nenhuma espécie encontrada. Uma posição pode não existir em razão de empates."));$("rank-mais").hidden=true;return}
+  barras($("rank"),rows.slice(0,limite).map(s=>({n:s.ranking+"º · "+s.nome,v:s[met]??0,alt:s.id_pokedex===25})),max,v=>num(v,met==="representacoes"?0:2),met!=="representacoes"?1:null);
+  $("rank-mais").hidden=rows.length<=limite;
+}
+for(const id of ["rank-busca","rank-geracao","rank-metrica","rank-limite"])$(id).addEventListener("input",()=>{limite=Number($("rank-limite").value);ranking()});
+$("rank-mais").addEventListener("click",()=>{limite+=20;ranking()});ranking();
 const faixas=[{a:1,b:5,c:"#dce4ee",l:"1–5"},{a:6,b:15,c:"#a6b9d1",l:"6–15"},{a:16,b:30,c:"#6e91bd",l:"16–30"},{a:31,b:60,c:"#163b6d",l:"31–60"},{a:61,b:Infinity,c:"#e6a15d",l:"61 ou mais"}];
 for(const f of faixas){const s=el("span"),i=el("i",null,"swatch");i.style.background=f.c;s.append(i,el("span",f.l));$("legenda").append(s)}
 let escolhido=25, ativo=0;const celulas=[];
