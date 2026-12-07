@@ -1,0 +1,138 @@
+{
+  "status": "aproximacao_coortes_jogos_principais_nao_data_individual_definitiva",
+  "inicio_janela": "1999-01-01",
+  "corte_inclusivo": "2026-12-06",
+  "coortes": [
+    {
+      "de": 1,
+      "ate": 151,
+      "data": "1998-09-28",
+      "evento": "Red/Blue",
+      "fonte": "https://bulbapedia.bulbagarden.net/wiki/List_of_games_by_release_date"
+    },
+    {
+      "de": 152,
+      "ate": 251,
+      "data": "2000-10-15",
+      "evento": "Gold/Silver",
+      "fonte": "https://bulbapedia.bulbagarden.net/wiki/List_of_games_by_release_date"
+    },
+    {
+      "de": 252,
+      "ate": 386,
+      "data": "2003-03-19",
+      "evento": "Ruby/Sapphire",
+      "fonte": "https://bulbapedia.bulbagarden.net/wiki/List_of_games_by_release_date"
+    },
+    {
+      "de": 387,
+      "ate": 493,
+      "data": "2007-04-22",
+      "evento": "Diamond/Pearl",
+      "fonte": "https://bulbapedia.bulbagarden.net/wiki/List_of_games_by_release_date"
+    },
+    {
+      "de": 494,
+      "ate": 649,
+      "data": "2011-03-06",
+      "evento": "Black/White",
+      "fonte": "https://bulbapedia.bulbagarden.net/wiki/List_of_games_by_release_date"
+    },
+    {
+      "de": 650,
+      "ate": 721,
+      "data": "2013-10-12",
+      "evento": "X/Y",
+      "fonte": "https://bulbapedia.bulbagarden.net/wiki/List_of_games_by_release_date"
+    },
+    {
+      "de": 722,
+      "ate": 802,
+      "data": "2016-11-18",
+      "evento": "Sun/Moon",
+      "fonte": "https://bulbapedia.bulbagarden.net/wiki/Generation_VII"
+    },
+    {
+      "de": 803,
+      "ate": 807,
+      "data": "2017-11-17",
+      "evento": "Ultra Sun/Ultra Moon",
+      "fonte": "https://bulbapedia.bulbagarden.net/wiki/Generation_VII"
+    },
+    {
+      "de": 808,
+      "ate": 809,
+      "data": "2018-11-16",
+      "evento": "Let's Go (referência de jogo principal)",
+      "fonte": "https://bulbapedia.bulbagarden.net/wiki/Generation_VII"
+    },
+    {
+      "de": 810,
+      "ate": 890,
+      "data": "2019-11-15",
+      "evento": "Sword/Shield",
+      "fonte": "https://bulbapedia.bulbagarden.net/wiki/Generation_VIII"
+    },
+    {
+      "de": 891,
+      "ate": 893,
+      "data": "2020-06-17",
+      "evento": "Isle of Armor (Zarude: coorte de conteúdo, não evento de distribuição)",
+      "fonte": "https://bulbapedia.bulbagarden.net/wiki/Generation_VIII"
+    },
+    {
+      "de": 894,
+      "ate": 898,
+      "data": "2020-10-22",
+      "evento": "Crown Tundra",
+      "fonte": "https://bulbapedia.bulbagarden.net/wiki/Generation_VIII"
+    },
+    {
+      "de": 899,
+      "ate": 905,
+      "data": "2022-01-28",
+      "evento": "Legends: Arceus",
+      "fonte": "https://bulbapedia.bulbagarden.net/wiki/Generation_VIII"
+    },
+    {
+      "de": 906,
+      "ate": 1008,
+      "data": "2022-11-18",
+      "evento": "Scarlet/Violet",
+      "fonte": "https://bulbapedia.bulbagarden.net/wiki/Generation_IX"
+    },
+    {
+      "de": 1009,
+      "ate": 1010,
+      "data": "2023-02-27",
+      "evento": "Tera Raid Walking Wake/Iron Leaves",
+      "fonte": "https://press.pokemon.com/en/releases/Pokemon-Day-2023-Announcement"
+    },
+    {
+      "de": 1011,
+      "ate": 1017,
+      "data": "2023-09-13",
+      "evento": "Teal Mask",
+      "fonte": "https://bulbapedia.bulbagarden.net/wiki/Generation_IX"
+    },
+    {
+      "de": 1018,
+      "ate": 1024,
+      "data": "2023-12-14",
+      "evento": "Indigo Disk",
+      "fonte": "https://bulbapedia.bulbagarden.net/wiki/Generation_IX"
+    },
+    {
+      "de": 1025,
+      "ate": 1025,
+      "data": "2024-01-11",
+      "evento": "Epílogo (Pecharunt)",
+      "fonte": "https://bulbapedia.bulbagarden.net/wiki/Generation_IX"
+    }
+  ],
+  "colecoes_tema_unova": [
+    "sv10.5b",
+    "sv10.5w"
+  ],
+  "fonte_tema_unova": "https://pokemon.gamespress.com/MEDIA-ALERT-Pokemon-Trading-Card-Game-Split-Expansion-Scarlet-VioletBl"
+}
