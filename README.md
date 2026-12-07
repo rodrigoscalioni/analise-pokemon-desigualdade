@@ -27,8 +27,9 @@ TCGdex é a única fonte de cartas; PokéAPI é o cadastro de espécies. Cobertu
 - [x] Engenharia de dados Bronze/Silver e testes iniciais
 - [x] Análise exploratória acumulada
 - [x] Investigação estatística inicial (temporal exploratória, com limitações)
-- [ ] Consolidação Gold
-- [ ] Narrativa e visualizações
+- [x] Consolidação Gold (execução validada)
+- [x] Primeira versão da narrativa editorial e plano de visualizações
+- [ ] Implementação e validação das visualizações
 - [ ] Revisão e publicação
 
 ## Arquitetura proposta
@@ -59,6 +60,8 @@ O ajuste temporal exploratório por coortes e as comparações recentes estão d
 
 A camada Gold produz agregados JSON para futura integração com Astro. Consulte o [contrato de dados](docs/camada_gold.md). Resultados acumulados e temporais exploratórios ficam separados.
 
+A [narrativa editorial](docs/narrativa_editorial.md) e o [plano de visualizações](docs/plano_visualizacoes.md) são a referência para o protótipo, ainda não publicado.
+
 ## Licenciamento
 
-Código e documentação técnica: [MIT](LICENSE). Conteúdo editorial e infográficos autorais: direitos reservados salvo indicação contrária. Dados, marcas e imagens de terceiros sujeitos às condições dos titulares. Projeto sem afiliação oficial com Pokémon.
+Código e documentação técnica: [MIT](LICENSE). Conteúdo editorial, incluindo `docs/narrativa_editorial.md`, e infográficos autorais: direitos reservados salvo indicação contrária. Dados, marcas e imagens de terceiros sujeitos às condições dos titulares. Projeto sem afiliação oficial com Pokémon.

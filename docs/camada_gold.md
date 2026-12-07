@@ -11,7 +11,7 @@ A camada Gold serve à futura publicação Astro. Não inclui imagens, texto de 
 
 ## Validação
 
-Reconcilia contagens, pesos, indicadores, Gini e universo de espécies; verifica extremos e monotonicidade da Lorenz. A Gold depende da execução completa do pipeline. Os JSONs ficam em data/gold/ (ignorado pelo Git) e em artefato gold-representacao, com retenção de 14 dias. A primeira execução ainda precisa ser confirmada.
+Reconcilia contagens, pesos, indicadores, Gini e universo de espécies; verifica extremos e monotonicidade da Lorenz. A Gold depende da execução completa do pipeline. Os JSONs ficam em data/gold/ (ignorado pelo Git) e em artefato gold-representacao, com retenção de 14 dias. A execução [47732989930](https://github.com/rodrigoscalioni/analise-pokemon-desigualdade/actions/runs/47732989930) foi concluída com sucesso: 14 testes unitários aprovados, três JSONs e manifesto gerados; artefato 16022162271 com 105.209 bytes compactados.
 
 ## Decisão editorial
 
