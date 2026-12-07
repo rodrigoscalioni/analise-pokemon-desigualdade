@@ -1,0 +1,6 @@
+# Análise exploratória — acumulado
+A execução 47730747245 validou Silver: 1025 espécies, 206 coleções, 17971 cartas Pokémon e 18113 incidências. Seis testes unitários passaram e quatro verificações SQL não detectaram falhas.
+
+A análise acumulada inclui todo o universo de espécies presente no snapshot da PokéAPI. IRI, IRG e IR são calculados conforme metodologia v0.2.0; Gini e Lorenz incluem zeros. Ranking de competição (1,1,3), ordenação secundária pelo ID para apresentação; cortes top 1%, 5%, 10% usam ceil, com e sem extensão por empates. A série anual é apenas volume observado, sem índice relativo anual até validar elegibilidade. Contagem fracionária é complementar; soma reconciliada com cartas únicas. Hashes Silver conferidos. Gini populacional, sem correção amostral, máximo teórico (N-1)/N. IRG indefinido se média da geração zero.
+
+Saídas: eda_especies.csv, eda_geracoes.csv, eda_lorenz.csv, eda_anual.csv e eda_report.json. Não há ajuste temporal, nem inferência causal, nem classificação de artes especiais nesta fase. Os totais dependem do catálogo e das seis divergências documentadas. A execução EDA ainda precisa de confirmação.
