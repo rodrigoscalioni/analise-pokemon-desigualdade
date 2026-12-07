@@ -90,6 +90,25 @@ def ajuste(especies, eventos, datas, inicio, fim):
         raise ValueError("Média ponderada IRIA divergente")
     return linhas, antecipacoes
 
+def diagnostico_datas(especies, eventos, datas, inicio):
+    """Lista antecipações por carta, sem inferir data individual pela coleção."""
+    nomes = {s["id_pokedex"]: s["nome"] for s in especies}
+    linhas = []
+    for e, lo, hi in eventos:
+        estreia = max(inicio,datas[e["id_pokedex"]])
+        if lo < estreia:
+            linhas.append({"id_pokedex":e["id_pokedex"],"nome":nomes[e["id_pokedex"]],
+                "id_carta":e["id_carta"],"nome_carta":e["nome_carta"],
+                "id_colecao":e["id_colecao"],"nome_colecao":e["nome_colecao"],
+                "data_proxy":lo.isoformat(),"fim_intervalo_exclusivo":hi.isoformat(),
+                "data_coorte":estreia.isoformat(),"antecipacao":hi<=estreia,
+                "colecao_promocional":e["colecao_promocional"]})
+    return sorted(linhas,key=lambda r:(r["id_pokedex"],r["data_proxy"],r["id_carta"]))
+
+def colecao_promocional(nome):
+    """Filtro conservador por nome, não uma classificação exaustiva de promoções."""
+    return "promo" in nome.casefold()
+
 def main():
     saida = ROOT/"outputs"
     cfg = json.loads((ROOT/"config/coortes.json").read_text())
@@ -104,13 +123,16 @@ def main():
             con.read_parquet(str(p)).create_view(p.stem)
         especies = consultar(con,"SELECT id_pokedex,nome,geracao FROM dim_especie ORDER BY id_pokedex")
         registros = consultar(con, """SELECT p.id_pokedex,f.id_carta,f.id_colecao,
-            f.data_colecao_original,f.ano_lancamento,f.precisao_temporal
-            FROM ponte_carta_especie p JOIN fato_carta f USING(id_carta)""")
+            f.data_colecao_original,f.ano_lancamento,f.precisao_temporal,
+            f.nome AS nome_carta,c.nome AS nome_colecao
+            FROM ponte_carta_especie p JOIN fato_carta f USING(id_carta)
+            JOIN dim_colecao c USING(id_colecao)""")
     if len(registros)!=rel["contagens"]["ponte_carta_especie"]:
         raise ValueError("Contagens Silver divergentes")
     datas = expandir_coortes(cfg,[s["id_pokedex"] for s in especies])
     eventos, fora = [], Counter()
     for e in registros:
+        e["colecao_promocional"] = colecao_promocional(e["nome_colecao"])
         inter = intervalo(e)
         if inter is None:
             fora["sem_data"] += 1
@@ -135,6 +157,21 @@ def main():
         gen_janelas.extend(dict(g,janela=nome) for g in gen)
         ranks.extend(dict(r,janela=nome) for r in rank)
     linhas, antecipacoes = ajuste(especies,eventos,datas,inicio,fim)
+    detalhes = diagnostico_datas(especies,eventos,datas,inicio)
+    if sum(r["antecipacao"] for r in detalhes) != sum(r["antecipacoes"] for r in linhas):
+        raise ValueError("Reconciliação de antecipações falhou")
+    sem_promo = [e for e in eventos if not e[0]["colecao_promocional"]]
+    linhas_sem_promo, _ = ajuste(especies,sem_promo,datas,inicio,fim)
+    excluidas = Counter(e["id_colecao"] for e,lo,hi in eventos if e["colecao_promocional"])
+    sens = {}
+    for nome,a,b,excluir in janelas:
+        _,g,rs,amb = contar_janela(especies,sem_promo,a,b,excluir)
+        sens[nome] = {"incidencias":rs["incidencias"],"gini":rs["gini"],
+                      "geracoes":g,"ambiguos":amb}
+    pikachu_2026 = Counter(e["id_colecao"] for e,lo,hi in eventos
+                           if e["id_pokedex"]==25 and lo>=date(2026,1,1) and hi<=fim)
+    (saida/"temporal_auditoria_datas.json").write_text(json.dumps(detalhes,ensure_ascii=False,indent=2),encoding="utf-8")
+    gravar_csv(saida/"temporal_especies_sem_promos.csv",linhas_sem_promo)
     if sum(r["representacoes"] for r in linhas)!=len(eventos):
         raise ValueError("Reconciliação IRIA falhou")
     geracoes_ajuste = []
@@ -151,6 +188,12 @@ def main():
     resumo = {"status":cfg["status"],"corte":cfg["corte_inclusivo"],"incidencias_na_janela":len(eventos),
         "fora_da_janela":dict(fora),"janelas":resumos,"geracoes_ajuste":geracoes_ajuste,
         "antecipacoes":sum(r["antecipacoes"] for r in linhas),"especies_com_antecipacao_ou_ambiguidade":len(antecipacoes),
+        "sensibilidade_sem_colecoes_promocionais":{"criterio":"nome da coleção contém promo; não exaustivo",
+            "colecoes_excluidas":dict(excluidas),"incidencias_excluidas":len(eventos)-len(sem_promo),
+            "janelas":sens,"top10_iria":sorted(linhas_sem_promo,key=lambda r:(-r["iria_coorte"],r["id_pokedex"]))[:10]},
+        "antecipacoes_por_colecao":dict(Counter(r["id_colecao"] for r in detalhes if r["antecipacao"])),
+        "ogerpon_antecipacoes":[r for r in detalhes if r["id_pokedex"]==1017],
+        "pikachu_2026_por_colecao":dict(pikachu_2026),
         "top20_iria":sorted(linhas,key=lambda r:(-r["iria_coorte"],r["id_pokedex"]))[:20],
         "pikachu":next(r for r in linhas if r["id_pokedex"]==25),
         "charizard":next(r for r in linhas if r["id_pokedex"]==6),

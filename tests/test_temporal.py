@@ -1,6 +1,6 @@
 import unittest
 from datetime import date
-from src.temporal import expandir_coortes, ajuste, contar_janela, intervalo
+from src.temporal import expandir_coortes, ajuste, contar_janela, intervalo, diagnostico_datas, colecao_promocional
 
 class TestTemporal(unittest.TestCase):
     def test_coortes(self):
@@ -24,3 +24,14 @@ class TestTemporal(unittest.TestCase):
     def test_ano_corrigido(self):
         self.assertEqual(intervalo({"precisao_temporal":"ano_corrigido","ano_lancamento":2000}),
                          (date(2000,1,1),date(2001,1,1)))
+
+    def test_diagnostico_data_promocional(self):
+        s=[{"id_pokedex":1,"nome":"A"}]
+        e={"id_pokedex":1,"id_carta":"p-1","nome_carta":"A","id_colecao":"p",
+           "nome_colecao":"Black Star Promos","colecao_promocional":True}
+        linhas=diagnostico_datas(s,[(e,date(2000,1,1),date(2000,1,2))],
+                                {1:date(2001,1,1)},date(1999,1,1))
+        self.assertEqual(len(linhas),1)
+        self.assertTrue(linhas[0]["antecipacao"])
+        self.assertTrue(colecao_promocional("Black Star Promos"))
+        self.assertFalse(colecao_promocional("Base Set"))
