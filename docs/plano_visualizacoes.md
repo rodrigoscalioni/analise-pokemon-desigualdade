@@ -42,3 +42,6 @@ A proposta visual em silhuetas monocromáticas foi aprovada pelo autor. Para imp
 
 ## Revisão 0.3.0 — preferência do autor
 O autor preferiu as silhuetas reconhecíveis da referência visual à substituição por símbolos genéricos. Abertura e pódio passam a usar desenhos vetoriais estilizados de Pikachu, Charizard e Unown; a seção temporal usa máscara estilizada de Ogerpon. A seção de expansões mantém cartas genéricas. São desenhos produzidos para o protótipo, não extrações de sprites, ilustrações oficiais ou logotipos. A silhueta reconhecível pode constituir obra derivada: não se presume autorização dos titulares. Revisão de direitos antes de publicar. Gráficos e indicadores permanecem inalterados.
+
+## Decisão final — versão 0.4.0
+Por escolha do autor, a versão oficial para integração utiliza somente símbolos genéricos: raio, chama, olho geométrico, máscara teatral e cartas genéricas. Esta decisão substitui as revisões de silhuetas e partes dos personagens. A paleta, os dados e as interações são preservados. Não reaproveitar ilustrações de versões anteriores na publicação ou miniatura.

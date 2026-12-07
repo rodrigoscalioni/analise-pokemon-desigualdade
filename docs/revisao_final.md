@@ -13,3 +13,6 @@ Resultados acumulados validados estruturalmente; datas proxy e IRIA continuam ex
 - Testar leitor de tela e revisar navegação/acessibilidade na versão integrada.
 - Decisão de direitos das silhuetas conforme docs/licenciamento.md; não afirmar autorização.
 - Revisão editorial e integração Astro com documentação atualizada do repositório principal. Revisar os dados efetivamente distribuídos, links, avisos e build antes de publicação.
+
+## Complemento: decisão visual
+O autor optou por símbolos genéricos, descartando silhuetas e partes de personagens para publicação. As licenças integrais das fontes constam do HTML e foram incluídas na execução bem-sucedida 47738155839. Retestar o HTML da versão 0.4.0 e acessibilidade na integração. Não houve parecer jurídico. O histórico Git das versões anteriores não foi reescrito.

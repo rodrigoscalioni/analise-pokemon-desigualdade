@@ -1,0 +1,12 @@
+{
+  "versao": "0.4.0",
+  "categoria": "pop",
+  "slug": "pokemon-desigualdade",
+  "titulo": "Todos os Pokémon são iguais, mas alguns são mais iguais que outros.",
+  "resumo": "Uma investigação sobre a desigualdade na representação das espécies de Pokémon ao longo da história do TCG.",
+  "autor": "Rodrigo Scalioni",
+  "data_corte": "2026-12-06",
+  "repositorio": "https://github.com/rodrigoscalioni/analise-pokemon-desigualdade",
+  "direcao_visual": "simbolos_genericos",
+  "status": "candidata_a_integracao"
+}

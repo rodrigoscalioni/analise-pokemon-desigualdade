@@ -4,7 +4,7 @@
 
 Uma investigação sobre a desigualdade na representação das espécies de Pokémon ao longo da história do TCG. Projeto independente de Rodrigo Scalioni, integrante do [Laboratório de Dados](https://rodrigo.eng.br).
 
-Categoria editorial prevista: **Pop**, primeira análise da categoria.
+Categoria editorial prevista: **Pop**, primeira análise da categoria. Direção visual definitiva: símbolos genéricos de criação própria.
 
 ## Objetivo
 
@@ -33,7 +33,8 @@ TCGdex é a única fonte de cartas; PokéAPI é o cadastro de espécies. Cobertu
 - [x] Primeira versão da narrativa editorial e plano de visualizações
 - [x] Implementação das visualizações e testes iniciais no navegador
 - [x] Reteste do ranking e inventário de licenças
-- [ ] Revisão de acessibilidade e decisão de direitos das silhuetas
+- [x] Decisão visual final: símbolos genéricos, sem personagens
+- [ ] Reteste da versão visual final e acessibilidade
 - [ ] Revisão e publicação
 
 ## Arquitetura proposta
@@ -71,6 +72,8 @@ A [narrativa editorial](docs/narrativa_editorial.md) e o [plano de visualizaçõ
 Execute `python -m src.prototipo` após a Gold. Abra `outputs/prototipo-pokemon.html` no navegador. O HTML é independente e não consulta APIs. O workflow também disponibiliza o artefato `prototipo-pokemon`. A integração Astro ainda não foi realizada; consulte [requisitos de revisão](docs/prototipo.md).
 
 Consulte o [registro da revisão técnica](docs/revisao_final.md) e as [pendências de direitos](docs/licenciamento.md).
+
+O [plano de integração](docs/integracao.md) registra o contrato editorial e os procedimentos para preparar a publicação no site.
 
 ## Licenciamento
 

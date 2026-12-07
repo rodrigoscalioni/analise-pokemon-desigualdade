@@ -1,4 +1,4 @@
-# Protótipo funcional — versão 0.3.0
+# Protótipo funcional — versão 0.4.0
 Implementação isolada em web/prototipo, gerada por src/prototipo.py. Segue docs/publicacoes.md e docs/componentes.md do repositório principal consultados antes da implementação. Usa HTML, CSS, SVG e JavaScript nativos; não usa imagens oficiais. O gerador confere hashes Gold e produz HTML autossuficiente com dados embutidos, sem consultas externas. O JSON temporal é analisado somente ao abrir seções exploratórias; por ser um HTML local, seus bytes estão presentes desde a abertura. noindex, sem publicação no site. Os links externos são apenas referências.
 
 Módulos: abertura, ranking filtrável, matriz de espécies com navegação por setas, Lorenz com cursor, cortes com/sem empates, geração, ajuste temporal e cenário IRIA, expansões, Pokédex pesquisável e comparação. A cronologia é explicitamente aproximada. O protótipo não inclui artes especiais, tipos ou intervalos entre lançamentos.
@@ -16,3 +16,6 @@ Execução 47736699636, commit a4d99f2, artefato 16023308797: sucesso. HTML extr
 Após esclarecimento do autor, a busca por número no ranking continua sendo pelo identificador nacional (50 ou #50 = Diglett), não pela posição histórica. O rótulo exibe posição e número da Pokédex separadamente. Controle independente de quantidade (20, 50, 100, todas) e contagem de resultados. Escala das barras permanece global por métrica, inclusive ao filtrar. Nova execução pendente.
 
 Reteste da busca na execução 47737634129 aprovado nas três larguras, conforme docs/revisao_final.md. Avisos de licenças incorporados nesta revisão, nova execução pendente. Direitos das silhuetas e leitor de tela ainda não resolvidos.
+
+## Decisão visual final
+Símbolos genéricos em SVG substituem as seis ilustrações temáticas do HTML. A versão oficial exclui contornos de personagens e partes reconhecíveis. Avisos de licença das fontes validados na execução 47738155839. Nova execução do protótipo necessária após a troca visual.

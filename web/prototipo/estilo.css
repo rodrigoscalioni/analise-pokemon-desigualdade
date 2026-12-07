@@ -7,3 +7,6 @@
 
 /* Unidade visual idêntica nas duas contagens; título livre em telas pequenas. */
 .hero-viz{container-type:inline-size;--ponto:clamp(5px,1.35cqw,13px);--espaco:clamp(2px,.35cqw,4px)}.hero-viz .pontos{grid-template-columns:repeat(21,var(--ponto));gap:var(--espaco);max-width:none}.hero-viz .pontos i{width:var(--ponto);height:var(--ponto);max-width:none}#kubfu-pontos{grid-template-columns:var(--ponto)}@media(max-width:700px){.hero-editorial{grid-template-columns:1fr;gap:10px}.hero-arte{width:112px;margin:0 auto 12px}.hero-copy h1{font-size:clamp(36px,9vw,48px)}.hero-viz{--ponto:clamp(4px,1.85cqw,9px);--espaco:2px}}
+
+/* Versão oficial: símbolos genéricos com a mesma escala editorial. */
+.hero-arte .motivo-hero{width:76%;transform:none}.medalha .motivo{width:70%}
