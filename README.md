@@ -4,6 +4,8 @@
 
 Uma investigação sobre a desigualdade na representação das espécies de Pokémon ao longo da história do TCG. Projeto independente de Rodrigo Scalioni, integrante do [Laboratório de Dados](https://rodrigo.eng.br).
 
+Categoria editorial prevista: **Pop**, primeira análise da categoria.
+
 ## Objetivo
 
 Investigar concentração, desigualdade histórica, diferenças entre gerações e tempo de espera por novas cartas. Representação editorial não equivale a popularidade, vendas ou tiragem.
@@ -29,7 +31,8 @@ TCGdex é a única fonte de cartas; PokéAPI é o cadastro de espécies. Cobertu
 - [x] Investigação estatística inicial (temporal exploratória, com limitações)
 - [x] Consolidação Gold (execução validada)
 - [x] Primeira versão da narrativa editorial e plano de visualizações
-- [ ] Implementação e validação das visualizações
+- [x] Implementação das visualizações e testes iniciais no navegador
+- [ ] Revisão técnica final e licenciamento
 - [ ] Revisão e publicação
 
 ## Arquitetura proposta

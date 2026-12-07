@@ -4,3 +4,6 @@
 
 /* Silhuetas reconhecíveis, com composição monocromática e áreas negativas. */
 .hero-arte .motivo-hero{width:88%;transform:translateY(3%)}.medalha{width:min(100%,145px)}.medalha .motivo{width:85%}.motivo-lateral{padding:8px}@media(max-width:700px){.hero-editorial{grid-template-columns:minmax(0,1fr) 82px;gap:10px}.hero-arte{display:grid;align-self:start;margin-top:22px}.hero-copy h1{font-size:clamp(30px,7.7vw,44px)}.hero-copy .lead{font-size:16px}.medalha .motivo{width:86%}}@media(max-width:360px){.hero-editorial{grid-template-columns:1fr}.hero-arte{width:100px;margin:0 auto 12px}.hero-copy h1{font-size:36px}}
+
+/* Unidade visual idêntica nas duas contagens; título livre em telas pequenas. */
+.hero-viz{container-type:inline-size;--ponto:clamp(5px,1.35cqw,13px);--espaco:clamp(2px,.35cqw,4px)}.hero-viz .pontos{grid-template-columns:repeat(21,var(--ponto));gap:var(--espaco);max-width:none}.hero-viz .pontos i{width:var(--ponto);height:var(--ponto);max-width:none}#kubfu-pontos{grid-template-columns:var(--ponto)}@media(max-width:700px){.hero-editorial{grid-template-columns:1fr;gap:10px}.hero-arte{width:112px;margin:0 auto 12px}.hero-copy h1{font-size:clamp(36px,9vw,48px)}.hero-viz{--ponto:clamp(4px,1.85cqw,9px);--espaco:2px}}
