@@ -26,7 +26,8 @@ TCGdex é a única fonte de cartas; PokéAPI é o cadastro de espécies. Cobertu
 - [x] Auditoria estrutural inicial e extração Bronze (com limitações documentadas)
 - [x] Engenharia de dados Bronze/Silver e testes iniciais
 - [x] Análise exploratória acumulada
-- [ ] Investigação estatística
+- [x] Investigação estatística inicial (temporal exploratória, com limitações)
+- [ ] Consolidação Gold
 - [ ] Narrativa e visualizações
 - [ ] Revisão e publicação
 
@@ -45,6 +46,7 @@ python -m src.auditoria
 python -m src.silver
 python -m src.eda
 python -m src.temporal
+python -m src.gold
 ```
 
 A extração requer acesso HTTPS ao GitHub e utiliza versões fixadas em `config/fontes.json`. O checkout do TCGdex, a exportação derivada e os arquivos originais ficam em `data/bronze/`, ignorados pelo Git. Os relatórios são gerados em `outputs/`.
@@ -54,6 +56,8 @@ No GitHub, abra **Actions → Auditoria das fontes → Run workflow**. Alteraç�
 A camada Silver fica em `data/silver/` e contém quatro tabelas relacionais. Consulte [modelagem e testes](docs/camada_silver.md). Relatórios de qualidade e agregados exploratórios são publicados como artefatos; as tabelas Silver são regeneradas no pipeline. Consulte [análise exploratória](docs/analise_exploratoria.md).
 
 O ajuste temporal exploratório por coortes e as comparações recentes estão descritos em [investigação temporal](docs/investigacao_temporal.md).
+
+A camada Gold produz agregados JSON para futura integração com Astro. Consulte o [contrato de dados](docs/camada_gold.md). Resultados acumulados e temporais exploratórios ficam separados.
 
 ## Licenciamento
 

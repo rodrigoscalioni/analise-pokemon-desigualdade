@@ -34,6 +34,8 @@ jobs:
         run: python -m src.eda
       - name: Investigação temporal exploratória
         run: python -m src.temporal
+      - name: Construir camada Gold
+        run: python -m src.gold
       - name: Publicar relatório como artefato
         if: always()
         uses: actions/upload-artifact@v4
@@ -48,5 +50,14 @@ jobs:
             outputs/eda_*.csv
             outputs/temporal_*.json
             outputs/temporal_*.csv
+            outputs/gold_report.json
           if-no-files-found: warn
+          retention-days: 14
+      - name: Publicar agregados Gold como artefato
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gold-representacao
+          path: data/gold/*.json
+          if-no-files-found: error
           retention-days: 14
