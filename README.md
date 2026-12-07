@@ -23,7 +23,7 @@ TCGdex é a única fonte de cartas; PokéAPI é o cadastro de espécies. Cobertu
 
 - [x] Tema e repositório
 - [x] Metodologia preliminar
-- [ ] Auditoria das fontes
+- [x] Auditoria estrutural inicial e extração Bronze (com limitações documentadas)
 - [ ] Engenharia de dados e testes
 - [ ] Investigação estatística
 - [ ] Narrativa e visualizações
@@ -31,20 +31,24 @@ TCGdex é a única fonte de cartas; PokéAPI é o cadastro de espécies. Cobertu
 
 ## Arquitetura proposta
 
-Python, Pandas, DuckDB e Parquet; camadas Bronze, Silver e Gold; publicação estática no site Astro. A auditoria usa Python 3.12 e Bun 1.3.5 para exportar os módulos TypeScript congelados. Não há resultados empíricos ainda.
+Python, Pandas, DuckDB e Parquet; camadas Bronze, Silver e Gold; publicação estática no site Astro. A auditoria usa Python 3.12 e Bun 1.3.5 para exportar os módulos TypeScript congelados. A camada Silver é construída com DuckDB e Parquet. Ainda não há resultados estatísticos definitivos.
 
 ## Execução da auditoria
 
 Com Git, Python 3.12 e Bun 1.3.5 instalados, na raiz do repositório:
 
 ```bash
+python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 python -m src.auditoria
+python -m src.silver
 ```
 
 A extração requer acesso HTTPS ao GitHub e utiliza versões fixadas em `config/fontes.json`. O checkout do TCGdex, a exportação derivada e os arquivos originais ficam em `data/bronze/`, ignorados pelo Git. Os relatórios são gerados em `outputs/`.
 
 No GitHub, abra **Actions → Auditoria das fontes → Run workflow**. Alterações no pipeline também acionam o workflow. Os relatórios ficam disponíveis como artefato `auditoria-fontes` por 14 dias. A auditoria estrutural não certifica a correção semântica dos identificadores ou direitos de uso. Datas de elegibilidade, classificação de artes especiais e cobertura semântica ainda exigem avaliação adicional.
+
+A camada Silver fica em `data/silver/` e contém quatro tabelas relacionais. Consulte [modelagem e testes](docs/camada_silver.md). Apenas relatórios de qualidade são publicados como artefatos; as tabelas são regeneradas no pipeline.
 
 ## Licenciamento
 

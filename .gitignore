@@ -225,3 +225,4 @@ __marimo__/
 # Dados e relatórios gerados localmente
 /data/bronze/
 /outputs/
+/data/silver/
